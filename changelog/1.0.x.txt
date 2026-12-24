@@ -1,0 +1,16 @@
+Incredicer - Archipelago world
+Changelog for 1.0.x
+
+1.0.0
+- First release.
+- Skill tree checks: 272 nodes, or up to 1373 with every level of every node.
+- Shop checks: every die and helper hand you buy (899). The dice and hands are items, and land on your table when received.
+- Upgrade checks: every purchase in the upgrade tab (140). The upgrades are items.
+- Unlocking dark matter is a check, and dark matter itself is an item that is placed early.
+- Progressive Dice Shop: opens the shop for the next kind of dice.
+- Items that open a shop are only placed on the first level of a skill node, in branch order.
+- Hovering over a skill node shows its item and who it is for.
+- Nodes that open a shop are blue, and hinted nodes are purple.
+- Goals: buy the first diamond die, buy 50 to 100 percent of the skill tree, or buy everything.
+- Skill Cost Percent and Money Multiplier options.
+- Every slot has its own save. The normal save is not touched.

@@ -4,7 +4,7 @@ An [Archipelago](https://archipelago.gg) multiworld implementation for **Incredi
 game about rolling dice. The client starts the game and changes it in memory while it runs, so no game files are edited and
 nothing is installed into the game. Every slot gets its own save, and your normal save is not touched.
 
-**Version 0.1.0.** Please report any problems as issues.
+**Version 1.0.** Please report any problems as issues.
 Tested with Archipelago 0.6.8 and version 1.0.4 of the game from Steam.
 
 ## What is randomized
