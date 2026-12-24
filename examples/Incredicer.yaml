@@ -1,0 +1,207 @@
+# Q. What is this file?
+# A. This file contains options which allow you to configure your multiworld experience while allowing
+#    others to play how they want as well.
+#
+# Q. How do I use it?
+# A. The options in this file are weighted. This means the higher number you assign to a value, the
+#    more chances you have for that option to be chosen. For example, an option like this:
+#
+#    map_shuffle:
+#      on: 5
+#      off: 15
+#
+#    Means you have 5 chances for map shuffle to occur, and 15 chances for map shuffle to be turned
+#    off.
+#
+# Q. I've never seen a file like this before. What characters am I allowed to use?
+# A. This is a .yaml file. You are allowed to use most characters.
+#    To test if your yaml is valid or not, you can use this website:
+#        http://www.yamllint.com/
+#    You can also verify that your Archipelago options are valid at this site:
+#        https://archipelago.gg/check
+
+# Your name in-game, limited to 16 characters.
+#     {player} will be replaced with the player's slot number.
+#     {PLAYER} will be replaced with the player's slot number, if that slot number is greater than 1.
+#     {number} will be replaced with the counter value of the name.
+#     {NUMBER} will be replaced with the counter value of the name, if the counter value is greater than 1.
+name: Player{number}
+
+# Used to describe your yaml. Useful if you have multiple files.
+description: Default Incredicer Template
+
+game: Incredicer
+requires:
+  version: 0.6.8 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Incredicer: 0.1.0 # Version of the world required for this yaml to work as expected.
+
+Incredicer:
+  ################
+  # Game Options #
+  ################
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 0 # equivalent to 0
+    normal: 50 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 50
+    minimal: 0
+
+  goal:
+    # What finishes your game.
+    # 
+    # Diamond Dice: open the shop for Diamond Dice and buy the first one.
+    # Skill Tree: buy the part of the skill tree set by Skill Tree Goal Percent.
+    # Everything: buy the whole skill tree, every die, every helper hand and every upgrade.
+    diamond_dice: 0
+    skill_tree: 50
+    everything: 0
+
+  skill_tree_goal_percent:
+    # How much of the skill tree must be bought. Only used by the Skill Tree goal.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 50
+    # Maximum value is 100
+    100: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-50-100: 0 # random value between 50 and 100
+
+  ##########
+  # Checks #
+  ##########
+  checks_per_node:
+    # How many times each skill node can be bought. Every purchase is a check.
+    # Nodes that have fewer levels than this in the normal game keep their normal amount.
+    # 
+    # 1 = 272 checks, 2 = 466, 3 = 654, 5 = 1008, 25 = 1373 (every level in the game).
+    # 
+    # The items always add up to the full effect of the tree. With 1, a single item gives all levels of an effect at once.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 25
+    1: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-25: 0 # random value between 1 and 25
+
+  upgrade_checks:
+    # Every purchase in the shop's upgrade tab is a check (140), and no longer upgrades anything by itself.
+    # The income upgrades and area increases are items instead.
+    'false': 0
+    'true': 50
+
+  shop_checks:
+    # Every die and helper hand you buy in the shop is a check (899), and no longer adds anything to the table.
+    # The dice and helper hands are items instead, and they appear on the table as you receive them.
+    # The same goes for unlocking dark matter. Until you receive that item, the skill tree is out of reach.
+    # 
+    # You start with one Just Die. Buying more than 50 of anything needs its Max Limit or Helper Hand Limit items.
+    # 
+    # When off, the shop works like in the normal game.
+    'false': 0
+    'true': 50
+
+  #########
+  # Items #
+  #########
+  progressive_dice:
+    # The shop starts out selling Just Dice only. The items that open it for the other dice arrive in order
+    # (Bronze, Silver, Gold, Emerald, Ruby, Diamond).
+    # When off, a die can go on sale long before you can afford it.
+    'false': 0
+    'true': 50
+
+  ##########
+  # Pacing #
+  ##########
+  skill_cost_percent:
+    # Price of skill nodes compared to the normal game. Lower is faster.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 10
+    # Maximum value is 200
+    100: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-10-200: 0 # random value between 10 and 200
+
+  money_multiplier:
+    # Multiplies all money earned from rolling dice. Higher is faster.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 10
+    1: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-10: 0 # random value between 1 and 10
+
+  ###########################
+  # Item & Location Options #
+  ###########################
+  local_items:
+    # Forces these items to be in their native world.
+    []
+
+  non_local_items:
+    # Forces these items to be outside their native world.
+    []
+
+  start_inventory:
+    # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
+    {}
+
+  start_inventory_from_pool:
+    # Start with the specified amount of these items and don't place them in the world. Example: {Bomb: 1, Arrow: 3}
+    # 
+    # The game decides what the replacement items will be.
+    {}
+
+  start_hints:
+    # Start with these item's locations prefilled into the ``!hint`` command.
+    []
+
+  start_location_hints:
+    # Start with these locations and their item prefilled into the ``!hint`` command.
+    []
+
+  exclude_locations:
+    # Prevent these locations from having an important item.
+    []
+
+  priority_locations:
+    # Prevent these locations from having an unimportant item.
+    []
+
+  item_links:
+    # Share part of your item pool with other players.
+    []
+
+  plando_items:
+    # Generic items plando.
+    []
