@@ -6,7 +6,7 @@ from math import ceil
 
 from .data import (AREA_ITEM, DARK_MATTER_ITEM, DARK_MATTER_LOCATION_ID, DIE_ITEMS, FILLER, HAND_ITEM, INCOME_ITEMS,
                    ITEM_IDS, SHOP_LOCATIONS, UPGRADE_LOCATIONS, levels_from_received, node_location_id)
-from .game import COLOR_HINTED, COLOR_PLAIN, COLOR_SHOP, Game, Memory, Notes, Snapshot
+from .game import COLOR_HINTED, COLOR_PLAIN, COLOR_KEY, Game, Memory, Notes, Snapshot
 from .nodes import NODES
 
 logger = logging.getLogger("Client")
@@ -22,7 +22,7 @@ class Session:
                  hinted: Callable[[], set[int]] = set) -> None:
         self.game = Game(memory)
         self.slot_data = slot_data
-        self.describe = describe      # location -> what it holds, and whether that opens a shop
+        self.describe = describe      # location -> what it holds, and whether that unlocks something big
         self.hinted = hinted          # locations with an open hint
         self.seed_id: str = slot_data["seed_id"]
         self.per_node: int = slot_data["checks_per_node"]
@@ -97,12 +97,12 @@ class Session:
         for index, bought in enumerate(snapshot.node_levels):
             last = min(self.per_node, NODES[index].max_level)
             level = min(bought + 1, last)
-            text, opens_shop = self.describe(node_location_id(index, level))
+            text, is_key = self.describe(node_location_id(index, level))
             color = COLOR_PLAIN
             if bought >= last:
                 text = text and f"found {text}"
             else:
-                color = COLOR_SHOP if opens_shop else COLOR_PLAIN
+                color = COLOR_KEY if is_key else COLOR_PLAIN
                 hints = [lv for lv in range(level, last + 1) if node_location_id(index, lv) in hinted]
                 if hints:
                     color = COLOR_HINTED

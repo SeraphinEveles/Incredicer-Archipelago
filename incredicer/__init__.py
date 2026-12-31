@@ -6,10 +6,11 @@ from BaseClasses import CollectionState, Item, ItemClassification, Location, Reg
 from worlds.AutoWorld import WebWorld, World
 from worlds.LauncherComponents import Component, Type, components, launch as launch_component
 
-from .data import (AREA_ITEM, DARK_MATTER_ITEM, DARK_MATTER_LOCATION, DICE, DICE_SHOP_POWER, DICE_SHOPS, DIE_ITEMS,
-                   FILLER, GAME, HAND_ITEM, ITEM_IDS, ITEM_POWER, ITEMS, KEY_DICE, KEY_HANDS, LOCATION_IDS, NODE_NAMES, POWER_SCALE,
-                   POWER_WEIGHTS, PROGRESSIVE_DICE, SHOP_ITEMS, SHOP_LOCATIONS, SHOP_OPENERS, SHOP_POWER,
-                   UPGRADE_ITEMS, UPGRADE_LOCATIONS, ShopLocation, branch, item_power, node_cost, node_location, power_for_cost)
+from .data import (AREA_ITEM, BRANCH_KEYS, DARK_MATTER_ITEM, DARK_MATTER_LOCATION, DICE, DICE_SHOPS, DICE_SHOP_POWER,
+                   DIE_ITEMS, FILLER, GAME, HAND_ITEM, ITEMS, ITEM_IDS, ITEM_POWER, KEY_DICE, KEY_HANDS, KEY_ITEMS,
+                   LOCATION_IDS, NODE_NAMES, POWER_SCALE, POWER_WEIGHTS, PROGRESSIVE_DICE, SHOP_ITEMS,
+                   SHOP_LOCATIONS, SHOP_POWER, UPGRADE_ITEMS, UPGRADE_LOCATIONS, ShopLocation, branch, item_power,
+                   node_cost, node_location, power_for_cost)
 from .nodes import NODES
 from .options import IncredicerOptions, option_groups
 
@@ -171,7 +172,8 @@ class IncredicerWorld(World):
         """A branch counts as reachable once the shop sells the die before it. That way the next shop is never hidden
         somewhere far out in the tree."""
         return (state.has(DARK_MATTER_ITEM, self.player) and self.has_power(state, points)
-                and self.has_die(state, die - 1))
+                and self.has_die(state, die - 1)
+                and all(state.has_all(items, self.player) for first, items in BRANCH_KEYS.items() if die >= first))
 
     def has_die(self, state: CollectionState, die: int) -> bool:
         if die <= 0:
@@ -246,11 +248,11 @@ class IncredicerWorld(World):
                 self.set_shop_rule(loc)
 
         # Hovering over a node shows the item of its next level, and nothing in the shop shows its item. So the first level
-        # of a node is the only place where a shop can be spotted.
+        # of a node is the only place where a key item can be spotted.
         first_levels = set(NODE_NAMES)
         for location in self.get_locations():
             if location.address is not None and location.name not in first_levels:
-                location.item_rule = lambda item: item.game != GAME or item.name not in SHOP_OPENERS
+                location.item_rule = lambda item: item.game != GAME or item.name not in KEY_ITEMS
 
         goal = self.get_location("Goal")
         if self.options.goal == "diamond_dice":

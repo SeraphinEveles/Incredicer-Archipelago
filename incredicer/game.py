@@ -110,10 +110,10 @@ COLOR_STUB = (
     bytes.fromhex("0FB78408FE01000085C07427FFC8C1E00549C1E3044901C3488D05150000004C01D8F3440F1008F3440F105004"
                   "F3440F104008C3"),
 )
-COLOR_PLAIN, COLOR_SHOP, COLOR_HINTED = 0, 1, 2      # what the end of a text slot can say
+COLOR_PLAIN, COLOR_KEY, COLOR_HINTED = 0, 1, 2      # what the end of a text slot can say
 COLORS = struct.pack("<16f", *(
-    0.20, 0.75, 1.0, 1.0,               # shop, affordable: bright blue
-    0.12, 0.20, 0.90, 1.0,              # shop, too expensive: dark blue
+    0.20, 0.75, 1.0, 1.0,               # key item, affordable: bright blue
+    0.12, 0.20, 0.90, 1.0,              # key item, too expensive: dark blue
     0.90, 0.35, 1.0, 1.0,               # hinted, affordable: bright purple
     0.55, 0.10, 0.85, 1.0,              # hinted, too expensive: darker purple
 ))

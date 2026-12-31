@@ -4,7 +4,7 @@ An [Archipelago](https://archipelago.gg) multiworld implementation for **Incredi
 game about rolling dice. The client starts the game and changes it in memory while it runs, so no game files are edited and
 nothing is installed into the game. Every slot gets its own save, and your normal save is not touched.
 
-**Version 1.0.** Please report any problems as issues.
+**Version 1.1.** Please report any problems as issues.
 Tested with Archipelago 0.6.8 and version 1.0.4 of the game from Steam.
 
 ## What is randomized
@@ -36,11 +36,12 @@ Hover over a node to see which item it holds and who it is for. The colors tell 
 | Color | Meaning |
 |---|---|
 | Green / red | You can / cannot afford it |
-| Bright / dark blue | It opens a shop, and you can / cannot afford it |
+| Bright / dark blue | It opens a shop, the cursor area or idle mode, and you can / cannot afford it |
 | Bright / darker purple | Someone has a hint for an item in it, and you can / cannot afford it |
 | Gold | Nothing left to buy |
 
-In your own world, items that open a shop are only ever on the first level of a skill node, so you can always spot them.
+In your own world, the items behind blue nodes are only ever on the first level of a skill node, so you can always spot them.
+They are also never far ahead of where you are in the tree.
 
 ## Options
 

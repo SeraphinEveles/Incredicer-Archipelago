@@ -30,17 +30,22 @@ All items together add up to exactly the full game, no matter how many checks pe
 
 One of: buy your first diamond die, buy a chosen part of the skill tree, or buy absolutely everything.
 
-## How do I find the shops?
+## How do I find the shops, the cursor area and idle mode?
 
-The items that open the shop for new dice and helper hands are only ever on the **first level of a skill node**, so you
-can find them by hovering over nodes. Nodes that hold one are drawn in blue instead of green or red: bright blue if you
-can afford them, dark blue if you cannot. The first dice shop is somewhere in the Just or Bronze branch, the second one in
-Silver or before, and so on. In a multiworld they can also be in another player's game.
+In your own world, these items are only ever on the **first level of a skill node**, so you can find them by hovering over
+nodes. Nodes that hold one are drawn in blue instead of green or red: bright blue if you can afford them, dark blue if you
+cannot.
+
+* The first dice shop is in the Just or Bronze branch, the second one in Silver or before, and so on.
+* The helper hand shop and the cursor area are in the Silver branch or before.
+* Idle mode is in the Gold branch or before.
+
+In a multiworld they can also be in another player's game.
 
 ## What do the node colors mean?
 
 * **Green / red:** you can / cannot afford it
-* **Bright / dark blue:** the next purchase opens a shop
+* **Bright / dark blue:** the next purchase opens a shop, the cursor area or idle mode
 * **Bright / darker purple:** someone has a hint for an item in this node. If it is not the next purchase, the text says
   at which level it is.
 * **Gold:** nothing left to buy

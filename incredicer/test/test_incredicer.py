@@ -24,9 +24,17 @@ class TestDefault(IncredicerTestBase):
         self.assertGreater(len(self.multiworld.get_reachable_locations(self.multiworld.state, self.player)), 15)
 
     def test_shops_are_visible(self) -> None:
-        shop = self.world.create_item("Progressive Dice Shop")
-        self.assertTrue(self.world.get_location("Bronze Dice: Income").item_rule(shop))
-        self.assertFalse(self.world.get_location("Shop: Just Dice 2").item_rule(shop))
+        for name in ("Progressive Dice Shop", "Helper Hand Shop", "Cursor Area", "Idle Mode"):
+            item = self.world.create_item(name)
+            self.assertTrue(self.world.get_location("Bronze Dice: Income").item_rule(item), name)
+            self.assertFalse(self.world.get_location("Shop: Just Dice 2").item_rule(item), name)
+
+    def test_later_branches_wait_for_key_items(self) -> None:
+        self.collect_all_but(["Cursor Area"])
+        self.assertTrue(self.can_reach_location("Silver Dice: Income"))
+        self.assertFalse(self.can_reach_location("Gold Dice: Income"))
+        self.collect_by_name("Cursor Area")
+        self.assertTrue(self.can_reach_location("Diamond Dice: Income"))
 
     def test_power_is_removed_again(self) -> None:
         item = self.world.create_item("Bronze Die")

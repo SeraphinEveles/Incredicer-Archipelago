@@ -1,0 +1,7 @@
+Incredicer - Archipelago world
+Changelog for 1.1.x
+
+1.1.0
+- Cursor Area and Idle Mode are now easy to find: they are only placed on the first level of a skill node, which is blue.
+- Cursor Area and Helper Hand Shop are placed in the Silver branch or before, and Idle Mode in the Gold branch or before.
+- These placement changes apply to newly generated games. In a multiworld the items can still be in another player's game.

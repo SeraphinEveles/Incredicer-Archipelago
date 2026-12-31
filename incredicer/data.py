@@ -233,5 +233,7 @@ def item_power(name: str, checks_per_node: int, shop_checks: bool) -> int:
 
 
 # Finding these moves the game forward, so they are only placed where the player can see them: see set_rules.
-SHOP_OPENERS = frozenset({*DICE_SHOPS[1:], PROGRESSIVE_DICE, "Helper Hand Shop"})
+KEY_ITEMS = frozenset({*DICE_SHOPS[1:], PROGRESSIVE_DICE, "Helper Hand Shop", "Cursor Area", "Idle Mode"})
+# Logic only opens these branches (and later ones) with these items, so they are never found near the very end.
+BRANCH_KEYS: dict[int, tuple[str, ...]] = {3: ("Helper Hand Shop", "Cursor Area"), 4: ("Idle Mode",)}
 DICE_SHOP_POWER = (0, 4, 7, 11, 15, 18, 21)

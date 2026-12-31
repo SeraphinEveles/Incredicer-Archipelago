@@ -10,7 +10,7 @@ import Utils
 from CommonClient import ClientCommandProcessor, CommonContext, get_base_parser, gui_enabled, logger, server_loop
 from NetUtils import ClientStatus
 
-from .data import GAME, SHOP_OPENERS
+from .data import GAME, KEY_ITEMS
 from .game import Game, GameError, Notes, new_save
 from .session import Session
 
@@ -86,15 +86,15 @@ class IncredicerContext(CommonContext):
 
     # ---- tooltips ----
     def describe(self, location: int) -> tuple[str, bool]:
-        """What a location holds, and whether that opens a shop."""
+        """What a location holds, and whether that unlocks something big."""
         info = self.locations_info.get(location)
         if info is None:
             return "", False
         item = self.item_names.lookup_in_slot(info.item, info.player)
         kind = "progression" if info.flags & 1 else "trap" if info.flags & 4 else "useful" if info.flags & 2 else ""
         owner = "your" if self.slot_concerns_self(info.player) else f"{self.player_names[info.player]}'s"
-        opens_shop = self.slot_info[info.player].game == GAME and item in SHOP_OPENERS
-        return f"{owner} {item}" + (f" ({kind})" if kind else ""), opens_shop
+        is_key = self.slot_info[info.player].game == GAME and item in KEY_ITEMS
+        return f"{owner} {item}" + (f" ({kind})" if kind else ""), is_key
 
     def hinted_locations(self) -> set[int]:
         """Our own locations that somebody has a hint for and that are still unchecked."""
